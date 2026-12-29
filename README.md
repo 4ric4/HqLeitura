@@ -52,3 +52,4 @@ O botão da edição passa a mostrar **Ler online** e abre CBZ ou PDF no própri
 
 Adicione também o domínio publicado do site em `AllowedOrigins` quando fizer o deploy. As miniaturas aceitam o campo opcional `cover_url`; a imagem é carregada remotamente e com lazy loading, sem entrar nos arquivos do projeto. O bucket precisa permitir leitura pública dos objetos (ou usar URLs assinadas ainda válidas). Não coloque chave de API, token nem credenciais S3 no Vue; elas dariam acesso a quem abrir o site. Para CBR, disponibilize uma cópia CBZ, pois o navegador não descompacta RAR.
 # HqLeitura
+# HqLeitura
