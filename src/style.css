@@ -21,34 +21,69 @@
 .reader-window:fullscreen{width:100vw;height:100dvh;max-width:none;border:0;background:#171615}.reader-window:fullscreen .pdf-stage{flex:1}
 @media(max-width:700px){.reader-window{width:100%;height:100dvh;max-width:none;border:0}.reader-head{gap:5px;padding:9px}.reader-head>div:first-child{gap:6px}.reader-head strong{max-width:37vw;font-size:10px}.reader-head span{font-size:8px}.zoom-controls{gap:4px}.zoom-controls button{width:27px;height:27px}.zoom-controls span{min-width:31px;font-size:9px}.pdf-stage{padding:8px 4px 12px}.pdf-current-sheet{max-width:96%;max-height:92%;padding:4px;transform:none}.pdf-current-sheet canvas{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain}.pdf-peek-sheet{display:none}.book-arrow{width:42px;height:42px}.book-arrow.left{left:7px}.book-arrow.right{right:7px}.reader-foot{padding:8px 7px max(8px,env(safe-area-inset-bottom))}.reader-foot button{padding:7px;font-size:8px}}
 
-/* Leitor de revista original com StPageFlip e páginas PDF.js renderizadas sob demanda. */
-.pdf-stage{isolation:isolate;perspective:1800px;padding:16px 68px;background-color:#141311;background-image:radial-gradient(ellipse at 50% 45%,#47423a 0,#292621 43%,#171614 78%,#0c0c0b 100%),repeating-linear-gradient(112deg,#ffffff06 0 1px,transparent 1px 7px)}
-.book-flip-host{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:min(100%,1500px);height:100%;min-height:0;filter:drop-shadow(0 24px 24px #000b) drop-shadow(0 5px 7px #0009)}
-.book-flip-host .stf__parent{margin:auto!important;overflow:visible!important;transform:rotateX(1deg)}
-.book-flip-host .stf__wrapper{overflow:visible!important}
-.book-flip-page{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(90deg,#aaa69b 0,#e8e5dc 1.4%,#fffefa 5%,#f5f4ef 96%,#aaa69b 100%);box-shadow:inset 0 0 22px #785e2c22,0 1px 0 #f7eedb,0 3px 0 #b7a984,0 5px 8px #0005}
-.book-flip-page:before{position:absolute;z-index:2;inset:0;pointer-events:none;content:"";background:linear-gradient(90deg,#4c371d27,transparent 7%,transparent 91%,#553c1e2b),linear-gradient(0deg,#57472b16,transparent 6%,transparent 95%,#6c53251c)}
-.book-paper{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;width:calc(100% - 10px);height:calc(100% - 10px);overflow:hidden;background:radial-gradient(ellipse at center,#fffdf8 0,#fbf3e1 78%,#eadcbb 100%)}
-.book-paper:after{position:absolute;z-index:2;inset:0;pointer-events:none;content:"";background:repeating-linear-gradient(0deg,#8d79550a 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#8d795506 0 1px,transparent 1px 6px)}
-.book-paper canvas{position:relative;z-index:0;display:block;max-width:none;max-height:none;background:#fff;box-shadow:0 0 10px #6b572833}
-.book-arrow{width:44px;height:44px;border-color:#fff3;background:#08080875;opacity:.72;transition:opacity .18s,background .18s}.book-arrow:hover{opacity:1;background:#080808bf}.reader-foot{font-variant-numeric:tabular-nums}
-.reader-window:fullscreen .pdf-stage{padding:12px 24px;background-color:#211e19;background-image:radial-gradient(ellipse at 50% 45%,#514a3f 0,#302b24 48%,#211e19 82%,#171512 100%),repeating-linear-gradient(112deg,#ffffff08 0 1px,transparent 1px 8px)}.reader-window:fullscreen .book-flip-host{width:100%;max-width:none}
-@media(max-width:700px){.pdf-stage{padding:4px 6px 8px;perspective:1200px}.book-flip-host{width:100%;height:100%;filter:drop-shadow(0 14px 14px #000b)}.book-flip-host .stf__parent{transform:none}.book-flip-page{background:linear-gradient(90deg,#aaa69b,#f5f3ed 4%,#fffefa 97%,#aaa69b)}.book-arrow{width:34px;height:42px;border-radius:5px;opacity:.55}.book-arrow.left{left:4px}.book-arrow.right{right:4px}.reader-head{flex-wrap:nowrap}.reader-head>div:first-child{flex:1}.reader-head strong{max-width:34vw}.reader-head span{max-width:21vw;overflow:hidden;text-overflow:ellipsis}.zoom-controls{margin-left:0}.reader-head>button{flex:none}.reader-foot span{text-align:center}.reader-window:fullscreen .pdf-stage{padding:4px 6px 8px}}
-.reader-window.zoom-active .book-paper{align-items:flex-start;justify-content:flex-start;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-color:#918d84 #e4e1d9;scrollbar-width:thin;cursor:grab}.reader-window.zoom-active .book-paper.is-panning{cursor:grabbing;user-select:none}
-.reader-window.zoom-active .book-paper canvas{flex:0 0 auto;max-width:none;max-height:none}
-.reader-window.zoom-active .book-flip-page{overflow:hidden}
-@media(max-width:700px){.reader-window:fullscreen .pdf-stage{padding:4px 6px 8px}}
+/* Novo leitor PDF: canvas único, navegação direta e gestos controlados pelo site. */
+.pdf-stage{position:relative;display:flex;flex:1;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;background:radial-gradient(ellipse at 50% 42%,#302f2c 0,#1c1b19 62%,#111 100%);touch-action:none;scrollbar-color:#77736b #242321}
+.reader-pdf-canvas{display:block;flex:none;max-width:none;max-height:none;background:#fff;box-shadow:0 18px 48px #000b,0 0 0 1px #ffffff12}
+.pdf-stage.zoom-active{align-items:flex-start;justify-content:flex-start;cursor:grab}.pdf-stage.zoom-active.is-panning{cursor:grabbing;user-select:none}
+.book-arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:46px;height:54px;transform:translateY(-50%);border:1px solid #ffffff38;border-radius:8px;background:#101010a8;color:#fff;opacity:.68;transition:opacity .18s,background .18s}
+.book-arrow:hover{opacity:1;background:#080808e8}.book-arrow.left{left:12px}.book-arrow.right{right:12px}.book-arrow:disabled{opacity:.25}
+.reader-window:fullscreen{width:100vw;height:100dvh;max-width:none;border:0;background:#171615}.reader-window:fullscreen .pdf-stage{padding:10px 64px}
 @media(max-width:700px){
   .reader-backdrop{padding:0;place-items:stretch}
   .reader-window{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-width:none;border:0}
-  .reader-head{padding-top:max(9px,env(safe-area-inset-top))}
-  .pdf-stage{flex:1;min-height:0;padding:0 2px 2px;overflow:hidden}
-  .book-flip-host{width:100%;height:100%;min-height:0}
-  .book-flip-host .stf__parent{margin:auto!important}
-  .book-arrow.left{left:3px}.book-arrow.right{right:3px}
-  .reader-foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
-  .book-paper{touch-action:none}
-  .reader-window.zoom-active .book-paper{touch-action:none}
-  .book-paper.is-pinch-zooming canvas{transform:scale(var(--touch-zoom-preview,1));transform-origin:center;transition:none}
+  .reader-head{gap:5px;padding: max(9px,env(safe-area-inset-top)) 9px 9px}
+  .reader-head>div:first-child{flex:1;gap:6px}.reader-head strong{max-width:38vw;font-size:10px}.reader-head span{max-width:18vw;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+  .zoom-controls{gap:4px;margin-left:0}.zoom-controls button{width:29px;height:29px}.zoom-controls span{min-width:31px;font-size:9px}
+  .pdf-stage{padding:0;overflow:auto}.reader-pdf-canvas{box-shadow:0 10px 28px #000b,0 0 0 1px #ffffff12}
+  .book-arrow{width:40px;height:46px;border-radius:6px;opacity:.48}.book-arrow.left{left:5px}.book-arrow.right{right:5px}
+  .reader-foot{padding:8px 7px max(8px,env(safe-area-inset-bottom))}.reader-foot button{padding:7px;font-size:8px}.reader-foot span{font-size:8px;text-align:center}
+  .reader-window:fullscreen .pdf-stage{padding:0}
 }
-@media(max-width:700px){.reader-window:fullscreen .pdf-stage{padding:0 2px 2px}}
+
+/* Leitor em tela própria: ocupa a viewport inteira, sem moldura ou catálogo ao fundo. */
+.reader-backdrop.reader-screen-backdrop{position:fixed;inset:0;z-index:1000;display:block;overflow:hidden;padding:0;background:#111}
+.reader-screen-backdrop .reader-window{width:100vw;height:100vh;height:100dvh;min-height:0;max-width:none;margin:0;border:0;box-shadow:none}
+.reader-screen-backdrop .pdf-stage{padding:16px 64px}
+.reader-screen-backdrop .pdf-stage.zoom-active{align-items:flex-start;justify-content:flex-start}
+.reader-screen-backdrop .pdf-stage.zoom-active .reader-pdf-canvas{margin:auto}
+@media(max-width:700px){
+  .reader-screen-backdrop .reader-window{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+  .reader-screen-backdrop .reader-head{padding-top:max(9px,env(safe-area-inset-top))}
+  .reader-screen-backdrop .pdf-stage{padding:0}
+  .reader-screen-backdrop .reader-foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .reader-screen-backdrop .book-arrow.left{left:5px}
+  .reader-screen-backdrop .book-arrow.right{right:5px}
+}
+
+/* A leitura substitui a loja: não é uma caixa modal sobre a página. */
+.reader-app{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#292825 0,#171614 68%,#0c0c0b 100%);color:#fff}
+.reader-app .reader-head{position:relative;z-index:5;flex:0 0 54px;min-height:54px;padding:0 18px;background:linear-gradient(180deg,#111e,#1119);border:0;box-shadow:0 8px 24px #0003;backdrop-filter:blur(12px)}
+.reader-app .reader-head>div:first-child{flex:1}.reader-app .reader-head strong{max-width:min(48vw,640px);font-size:13px}.reader-app .reader-head span{font-size:10px}
+.reader-app .reader-head>button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffffff12}.reader-app .reader-head>button:hover{background:#ffffff25}
+.reader-app .pdf-stage{position:relative;flex:1;width:100%;min-height:0;padding:12px 68px;background:transparent}
+.reader-app .reader-pdf-canvas{max-width:none;max-height:none}
+.reader-app .pdf-stage.zoom-active{align-items:flex-start;justify-content:flex-start}.reader-app .pdf-stage.zoom-active .reader-pdf-canvas{margin:auto}
+.reader-app .reader-foot{position:relative;z-index:5;flex:0 0 48px;min-height:48px;padding:0 18px;background:linear-gradient(0deg,#111e,#1119);border:0;backdrop-filter:blur(12px)}
+.reader-app .reader-foot button{min-width:96px;border:0;border-radius:7px;background:#ffffff12;font-size:10px}.reader-app .reader-foot button:hover:not(:disabled){background:#ffffff24}
+.reader-app .reader-foot span{font-size:10px;color:#eee}
+.reader-app .book-arrow{width:44px;height:50px;border:0;border-radius:50%;background:#08080870;opacity:.5}.reader-app .book-arrow:hover{opacity:1}
+.reader-app .reader-error{position:absolute;inset:54px 0 48px;z-index:4;display:grid;place-content:center;width:100%;max-width:none;margin:0;background:#111b}
+.reader-app:fullscreen{width:100vw;height:100vh;height:100dvh}
+@media(max-width:700px){
+  .reader-app .reader-head{flex-basis:52px;min-height:52px;padding:max(0px,env(safe-area-inset-top)) 8px 0;gap:4px}
+  .reader-app .reader-head>div:first-child{gap:6px}.reader-app .reader-head strong{max-width:35vw;font-size:10px}.reader-app .reader-head span{max-width:16vw;overflow:hidden;text-overflow:ellipsis;font-size:8px}
+  .reader-app .reader-head>button{width:32px;height:32px}.reader-app .zoom-controls{gap:3px}.reader-app .zoom-controls button{width:28px;height:28px}.reader-app .zoom-controls span{min-width:30px;font-size:8px}
+  .reader-app .pdf-stage{padding:4px 0}.reader-app .reader-foot{flex-basis:48px;min-height:48px;padding:0 7px max(0px,env(safe-area-inset-bottom));gap:4px}
+  .reader-app .reader-foot button{min-width:0;padding:8px 9px;font-size:8px}.reader-app .reader-foot span{font-size:8px}
+  .reader-app .book-arrow{width:38px;height:42px;opacity:.36}.reader-app .book-arrow.left{left:5px}.reader-app .book-arrow.right{right:5px}
+}
+
+/* Leitura sem interface: a área inteira fica reservada à página da HQ. */
+.reader-app{display:block;background:#000}
+.reader-app .page-only-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:0;overflow:auto;background:#000;touch-action:none}
+.reader-app .page-only-stage .reader-pdf-canvas{display:block;flex:none;max-width:none;max-height:none;margin:auto;background:#fff;box-shadow:none}
+.reader-app .page-only-stage.zoom-active{align-items:flex-start;justify-content:flex-start}
+.reader-app .page-only-stage.zoom-active .reader-pdf-canvas{margin:auto}
+.reader-app .page-stage.page-only-stage{gap:0}
+.reader-app .page-stage.page-only-stage img{display:block;width:auto;height:auto;max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain;box-shadow:none}
+.reader-app .reader-error{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;background:#000;color:#fff}

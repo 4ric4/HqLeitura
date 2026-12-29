@@ -44,7 +44,7 @@ Para cada edição enviada ao R2, adicione a URL pública do objeto no registro 
 }
 ```
 
-O botão da edição passa a mostrar **Ler online** e abre CBZ ou PDF no próprio leitor do site, em formato de revista com StPageFlip e PDF.js, com folhas animadas no desktop, setas, roda do mouse, teclado, zoom e tela cheia; no celular mostra uma página por vez e aceita gesto de deslizar. O PDF é renderizado sob demanda e só as páginas próximas ficam em memória. O leitor salva a página atual na biblioteca local; com login Firebase configurado, sincroniza o progresso na conta. Para carregar o PDF sob demanda por faixas de bytes, o CORS do R2 precisa permitir a origem do site e `GET`/`HEAD`. Uma regra típica é:
+O botão da edição mostra **Ler online** e abre CBZ ou PDF no leitor do site. PDFs usam uma página em canvas por vez, com navegação por botões, teclado e gesto no celular, zoom com controles, duplo clique ou pinça, tela cheia e arrasto quando ampliados. A página atual fica salva na biblioteca local; com login Firebase configurado, sincroniza o progresso na conta. O leitor salva a página atual na biblioteca local; com login Firebase configurado, sincroniza o progresso na conta. Para carregar o PDF sob demanda por faixas de bytes, o CORS do R2 precisa permitir a origem do site e `GET`/`HEAD`. Uma regra típica é:
 
 ```json
 [{"AllowedOrigins":["http://localhost:5173","http://127.0.0.1:5173"],"AllowedMethods":["GET","HEAD"],"AllowedHeaders":["Range"],"ExposeHeaders":["Accept-Ranges","Content-Range","Content-Length"],"MaxAgeSeconds":3600}]
