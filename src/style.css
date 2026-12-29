@@ -38,3 +38,17 @@
 .reader-window.zoom-active .book-paper canvas{flex:0 0 auto;max-width:none;max-height:none}
 .reader-window.zoom-active .book-flip-page{overflow:hidden}
 @media(max-width:700px){.reader-window:fullscreen .pdf-stage{padding:4px 6px 8px}}
+@media(max-width:700px){
+  .reader-backdrop{padding:0;place-items:stretch}
+  .reader-window{position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-width:none;border:0}
+  .reader-head{padding-top:max(9px,env(safe-area-inset-top))}
+  .pdf-stage{flex:1;min-height:0;padding:0 2px 2px;overflow:hidden}
+  .book-flip-host{width:100%;height:100%;min-height:0}
+  .book-flip-host .stf__parent{margin:auto!important}
+  .book-arrow.left{left:3px}.book-arrow.right{right:3px}
+  .reader-foot{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .book-paper{touch-action:none}
+  .reader-window.zoom-active .book-paper{touch-action:none}
+  .book-paper.is-pinch-zooming canvas{transform:scale(var(--touch-zoom-preview,1));transform-origin:center;transition:none}
+}
+@media(max-width:700px){.reader-window:fullscreen .pdf-stage{padding:0 2px 2px}}
