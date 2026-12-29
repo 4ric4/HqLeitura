@@ -95,4 +95,10 @@
 .reader-app .reader-home{position:fixed;z-index:2147483647}
 .reader-app .page-only-stage{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .reader-app .page-only-stage::-webkit-scrollbar{display:none}
+.reader-app .reader-page-arrow{position:fixed;z-index:2147483646;top:50%;display:grid;place-items:center;width:52px;height:58px;padding:0;border:1px solid #ffffff38;border-radius:16px;background:#111c;color:#fff;box-shadow:0 5px 20px #0007;backdrop-filter:blur(8px);transform:translateY(-50%);transition:background .15s,opacity .15s}
+.reader-app .reader-page-arrow:hover:not(:disabled){background:#302c25e8}
+.reader-app .reader-page-arrow:disabled{opacity:.22}
+.reader-app .reader-page-arrow.is-previous{left:max(14px,env(safe-area-inset-left))}
+.reader-app .reader-page-arrow.is-next{right:max(14px,env(safe-area-inset-right))}
 @media(max-width:700px){.reader-app .reader-home{top:max(10px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));width:54px;height:38px}}
+@media(max-width:700px){.reader-app .reader-page-arrow{width:44px;height:52px;border-radius:14px;background:#111a}.reader-app .reader-page-arrow.is-previous{left:max(8px,env(safe-area-inset-left))}.reader-app .reader-page-arrow.is-next{right:max(8px,env(safe-area-inset-right))}}
