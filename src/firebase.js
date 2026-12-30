@@ -12,7 +12,9 @@ const config = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 }
 
-export const firebaseReady = Object.values(config).every(Boolean)
-const app = firebaseReady ? (getApps().length ? getApp() : initializeApp(config)) : null
+const requiredConfig = [config.apiKey, config.authDomain, config.projectId, config.appId]
+export const firebaseReady = requiredConfig.every(value => typeof value === 'string' && value.trim().length > 0)
+const appConfig = Object.fromEntries(Object.entries(config).filter(([, value]) => typeof value === 'string' && value.trim().length > 0))
+const app = firebaseReady ? (getApps().length ? getApp() : initializeApp(appConfig)) : null
 export const auth = app ? getAuth(app) : null
 export const db = app ? getFirestore(app) : null
